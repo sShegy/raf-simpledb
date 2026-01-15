@@ -28,14 +28,11 @@ public class HashIndex implements Index {
 		close();
 		this.searchkey = searchkey;
 
-		// Računamo u koju "korpu" (bucket) ide ovaj ključ
 		int bucket = searchkey.hashCode() % NUM_BUCKETS;
 
-		// Ime tabele za taj bucket (npr. idx_smerId55)
 		String tblname = idxname + bucket;
 		TableInfo ti = new TableInfo(tblname, sch);
 
-		// Otvaramo scan samo nad tom korpom
 		ts = new TableScan(ti, tx);
 	}
 
