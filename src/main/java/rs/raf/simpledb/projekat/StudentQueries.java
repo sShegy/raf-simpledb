@@ -8,7 +8,6 @@ import java.util.*;
 
 public class StudentQueries {
 
-
     public static void izvestajBrojIspitaPoStudentu(Transaction tx) {
         System.out.println("\n==================================================");
         System.out.println("IZVEŠTAJ 1: Broj položenih ispita po studentu");
@@ -48,7 +47,6 @@ public class StudentQueries {
         s.close();
     }
 
-
     public static void izvestajMaxOcenaPoPredmetu(Transaction tx) {
         System.out.println("\n==================================================");
         System.out.println("IZVEŠTAJ 2: Maksimalna ocena po predmetu");
@@ -70,7 +68,6 @@ public class StudentQueries {
 
         Collection<String> groupFields = Arrays.asList("prednaziv");
 
-
         AggregationFn maxAggr = new MaxFn("ocena");
         Plan pGroup = new GroupByPlan(p4, groupFields, Arrays.asList(maxAggr), tx);
 
@@ -87,7 +84,6 @@ public class StudentQueries {
         }
         s.close();
     }
-
 
     public static void izvestajBrojStudenataPoSmeru(Transaction tx) {
         System.out.println("\n==================================================");
@@ -124,4 +120,46 @@ public class StudentQueries {
         }
         s.close();
     }
+
+//    public static void izvestajStatistikaPredmeta(Transaction tx) {
+//        System.out.println("\n==================================================");
+//        System.out.println("IZVEŠTAJ 4: Statistika (Min i Prosek) po predmetu");
+//        System.out.println("==================================================");
+//
+//        Plan pPredmet = new TablePlan("predmet", tx);
+//        Plan pIspit = new TablePlan("ispit", tx);
+//        Plan pPolaganje = new TablePlan("polaganje", tx);
+//
+//        Plan p1 = new CrossProductPlan(pPredmet, pIspit);
+//        Plan p2 = new SelectionPlan(p1, new Predicate(new Term(
+//                new FieldNameExpression("pid"),
+//                new FieldNameExpression("predmetid"))));
+//
+//        Plan p3 = new CrossProductPlan(p2, pPolaganje);
+//        Plan p4 = new SelectionPlan(p3, new Predicate(new Term(
+//                new FieldNameExpression("ispid"),
+//                new FieldNameExpression("ispitid"))));
+//
+//        Collection<String> groupFields = Arrays.asList("prednaziv");
+//
+//        AggregationFn minAggr = new MinFn("ocena");
+//        AggregationFn avgAggr = new AvgFn("ocena");
+//
+//        Plan pGroup = new GroupByPlan(p4, groupFields, Arrays.asList(minAggr, avgAggr), tx);
+//
+//        Plan finalPlan = new SortPlan(pGroup, Arrays.asList("prednaziv"), tx);
+//
+//        Scan s = finalPlan.open();
+//
+//        System.out.printf("%-40s | %-10s | %s\n", "Predmet", "Min Ocena", "Prosek");
+//        System.out.println("------------------------------------------------------------------");
+//
+//        while(s.next()) {
+//            String predmet = s.getString("prednaziv");
+//            int minOcena = s.getInt("minofocena");
+//            int avgOcena = s.getInt("avgofocena");
+//            System.out.printf("%-40s | %-10d | %d\n", predmet, minOcena, avgOcena);
+//        }
+//        s.close();
+//    }
 }

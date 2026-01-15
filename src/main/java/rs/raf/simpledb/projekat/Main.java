@@ -22,15 +22,13 @@ public class Main {
         Transaction tx = new Transaction();
 
         try {
-
-            // 1. Broj ispita po studentu
             StudentQueries.izvestajBrojIspitaPoStudentu(tx);
 
-            // 2. Maksimalna ocena po predmetu
             StudentQueries.izvestajMaxOcenaPoPredmetu(tx);
 
-            // 3. Broj studenata po smeru
             StudentQueries.izvestajBrojStudenataPoSmeru(tx);
+
+           // StudentQueries.izvestajStatistikaPredmeta(tx);
 
             tx.commit();
 
